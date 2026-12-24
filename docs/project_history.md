@@ -14,7 +14,7 @@ Demo videos: https://drive.google.com/drive/u/1/folders/1PsBtCrXj4AE_7-ZICalc3jr
 - Robot: 2x OpenArm follower, 7 DOF + gripper (can0=right, can1=left)
 - Single top-down camera: `observation.images.up` (640x480, 30fps, /dev/video0)
 - No weight sensor — detection via joint torque
-- Gravity compensation always active
+- Gravity compensation: available in `openarm_teleop`, not in the standard LeRobot code
 
 ### Task 1 — Pick and Drop (single arm, left)
 - **Model**: `Louislerikiki/pick_place_left_policy`

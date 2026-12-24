@@ -35,6 +35,16 @@ lerobot-record \
   --resume=true
 ```
 
+## Force feedback (bilateral control)
+The LeRobot commands in this guide have **no force feedback**, and `bimanual_sort_by_weight_v2` was recorded without it (the leader torque is almost zero on all 16 motors). The weight information comes from the follower torque in `observation.state`.
+
+- In the standard LeRobot code, `send_feedback()` is not implemented for the OpenArm leader.
+- `--teleop.*_arm_config.manual_control=false` only enables the leader motors. LeRobot sends them no command, so `position_kp` and `position_kd` have no effect.
+- To feel the weight of the box, use [`openarm_teleop`](https://github.com/enactic/openarm_teleop) in bilateral mode. Each arm follows the position of the other one, with gravity and friction compensation.
+- Do not run `openarm_teleop` and LeRobot at the same time on the same CAN bus.
+
+Recording a LeRobot dataset with force feedback needs new code: the OpenArm leader must receive commands in a fast control loop, separate from the 30 fps recording loop.
+
 ## Keyboard controls during recording
 - **Right arrow** → validate episode, move to next
 - **Left arrow** → discard episode, redo
@@ -91,5 +101,5 @@ lerobot-train \
 - Stack: LeRobot 0.5.2, Python 3.12
 - `torchcodec` is broken — always use `--dataset.video_backend=pyav`
 - HuggingFace upload requires `HF_HUB_DISABLE_XET=1` prefix
-- Gravity compensation is always active on the follower arms
+- The standard LeRobot code sends no gravity compensation torque to the OpenArm arms, so the leader arms feel heavy (see "Force feedback" below)
 - `--dataset.streaming_encoding=false` recommended for stability
