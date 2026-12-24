@@ -18,7 +18,7 @@ When the target bin is on the opposite side, a hand-to-hand transfer is performe
 
 ## What was built
 - **Hardware bring-up from scratch:** CAN FD wiring (4 buses, 1 / 5 Mbit/s), motor ID assignment, calibration of 2 leader + 2 follower arms.
-- **Teleoperation:** unilateral and bilateral (force-feedback) leader–follower control, first with low-level CAN scripts, then ported to LeRobot.
+- **Teleoperation:** unilateral and bilateral (force-feedback) leader–follower control with the low-level `openarm_teleop` tools, then position-only teleoperation and data recording with LeRobot (no force feedback).
 - **Sensing:** 6 synchronized streams (ZED top RGB-D + 2 RealSense wrist RGB-D) on custom 3D-printed camera mounts.
 - **Data:** 100 teleoperated episodes, ~249k frames at 30 fps, published on Hugging Face.
 - **Training & deployment** of 4 policy families on 4× RTX 6000 Ada, including π0 (~4B params) in reduced precision, which required patching a chain of dtype mismatches in the forward pass.
